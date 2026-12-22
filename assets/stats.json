@@ -1,36 +1,38 @@
 {
   "username": "ylongw",
-  "updated_at": "2026-12-21T07:32:17Z",
-  "period_start": "2025-12-22T00:00:00Z",
-  "period_end": "2026-12-21T07:32:17Z",
+  "updated_at": "2026-12-22T07:42:36Z",
+  "period_start": "2025-12-23T00:00:00Z",
+  "period_end": "2026-12-22T07:42:36Z",
   "public_repositories": 40,
   "original_repositories": 38,
   "stars": 92,
   "followers": 12,
   "contributions": {
-    "commits": 138,
+    "commits": 140,
     "issues": 3,
     "pull_requests": 2,
     "reviews": 0,
     "repositories_created": 22
   },
-  "total_contributions": 165,
+  "total_contributions": 167,
   "language_bytes": {
     "C": 65331613,
     "HTML": 2187480,
     "C++": 1456588,
-    "Python": 1246810,
+    "Python": 1339847,
     "CSS": 528895,
     "Assembly": 438843,
-    "JavaScript": 281647,
+    "JavaScript": 303891,
     "CMake": 276477,
     "Vue": 143581,
     "Swift": 109949,
     "Java": 96281,
     "Shell": 57594,
     "Makefile": 52465,
+    "TypeScript": 48408,
     "Linker Script": 46113,
-    "Dockerfile": 3223
+    "Dockerfile": 3223,
+    "PowerShell": 2627
   },
   "scope": "Public owned repositories (including forks); language bytes exclude forks; public contributions only."
 }
