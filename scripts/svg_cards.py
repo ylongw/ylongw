@@ -61,10 +61,14 @@ def shell(theme, height, title, description, body):
 '''
 
 
-def chips(labels, x, y):
+def chips(labels, x, y, max_x=964, row_gap=37):
+    start_x = x
     parts = []
     for label in labels:
         width = 22 + len(label) * 8.2
+        if x > start_x and x + width > max_x:
+            x = start_x
+            y += row_gap
         parts.append(rect(x, y, width, 29, radius=7))
         parts.append(text(x + width / 2, y + 19, label, 13, "accent", 500, "mono", 'text-anchor="middle"'))
         x += width + 8
@@ -79,11 +83,11 @@ def hero(theme):
         text(35, 132, "ylongw", 68, "ink", 750, extra='letter-spacing="-3"'),
         text(39, 170, "Embedded Engineer · AI Agent Builder", 23, "accent", 650),
         text(39, 212, "Embedded engineer by day,", 21, "ink", 500),
-        text(39, 240, "AI tinkerer by night.", 21, "ink", 500),
-        text(39, 280, "I build STM32 / Cortex-M / FreeRTOS firmware and tools,", 15, "muted"),
-        text(39, 304, "and experiment with AI agents, self-hosted services,", 15, "muted"),
-        text(39, 328, "and media automation on macOS and Linux.", 15, "muted"),
-        chips(["FIRMWARE", "AGENTS", "AUTOMATION"], 39, 352),
+        text(39, 240, "AI & hardware tinkerer by night.", 21, "ink", 500),
+        text(39, 280, "Building Cortex-M / ESP32 / nRF52 firmware, parametric 3D CAD", 15, "muted"),
+        text(39, 304, "& FDM printing workflows, Proxmox homelab services, and", 15, "muted"),
+        text(39, 328, "cross-platform AI media pipelines across macOS, Linux & Windows.", 15, "muted"),
+        chips(["FIRMWARE", "AGENTS", "3D CAD", "HOMELAB", "MEDIA"], 39, 352, max_x=610),
         rect(630, 78, 334, 302, radius=15, extra='stroke="'+THEMES[theme]["line"]+'"'),
         text(650, 106, "SIGNAL / WORKBENCH", 11, "muted", 500, "mono", 'letter-spacing="1.5"'),
         '<circle cx="941" cy="102" r="4" class="accent cursor"/>',
@@ -96,16 +100,16 @@ def hero(theme):
         text(798, 193, "CORTEX-M", 10, "muted", 400, "mono", 'text-anchor="middle"'),
         '<path d="M768 129 V137 M788 129 V137 M808 129 V137 M828 129 V137 M768 215 V223 M788 215 V223 M808 215 V223 M828 215 V223 M744 151 H752 M744 174 H752 M744 197 H752 M844 151 H852 M844 174 H852 M844 197 H852" class="trace"/>',
         '<path d="M798 224 V242 H650" class="edge"/>',
-        text(650, 270, "$ firmware + agent tools", 13, "accent", 500, "mono"),
-        text(650, 296, "J-Link / RTT / GDB", 13, "muted", 400, "mono"),
-        text(650, 322, "build → flash → inspect", 13, "muted", 400, "mono"),
+        text(650, 270, "$ firmware · cad · homelab · av", 13, "accent", 500, "mono"),
+        text(650, 296, "J-Link / build123d / Proxmox", 13, "muted", 400, "mono"),
+        text(650, 322, "build → verify → review → ship", 13, "muted", 400, "mono"),
         text(650, 353, "$", 14, "accent", 500, "mono"),
         '<rect x="668" y="340" width="8" height="15" class="accent cursor"/>',
         text(39, 413, "FROM BARE METAL TO AGENT LOOPS", 11, "muted", 500, "mono", 'letter-spacing="1.6"'),
         '<path d="M650 409 H964" stroke="url(#signal)" stroke-width="2"/>',
     ]
     return shell(theme, 440, "ylongw — Embedded Engineer · AI Agent Builder",
-                 "Embedded engineer by day, AI tinkerer by night. STM32, Cortex-M and FreeRTOS firmware; AI agents, self-hosted services and media automation.", "".join(parts))
+                 "Embedded engineer by day, AI and hardware tinkerer by night. Cortex-M, ESP32 and nRF52 firmware; parametric 3D CAD and FDM printing workflows; Proxmox homelab services; and cross-platform AI media pipelines.", "".join(parts))
 
 
 def skills(theme):
@@ -115,10 +119,10 @@ def skills(theme):
         text(964, 82, "FOUR THREADS / ONE WORKBENCH", 11, "accent", 500, "mono", 'text-anchor="end"'),
     ]
     topics = [
-        ("01", "Embedded tooling", "AI-assisted C/C++ review, J-Link flash/debug loops,", "and STM32 framebuffer capture.", "C / C++ · J-LINK · STM32"),
-        ("02", "AI agent reliability", "Investigating model routing, classifier fallbacks,", "and quota freshness in Magpie.", "MODEL ROUTING · AGENT TOOLS"),
-        ("03", "Self-hosted infra", "Ubuntu VPS deployment and Linux/fnOS", "fan-control automation.", "UBUNTU · LINUX / FNOS"),
-        ("04", "Camera workflows", "Organizing Sony uploads and turning Shot Mark", "clips into Apple Live Photos.", "SONY · MEDIA AUTOMATION"),
+        ("01", "Firmware & DIY hardware", "AI-assisted C/C++ review, J-Link flash/debug loops,", "and ESP32 / nRF52 BTHome v2 & E-Ink smart sensors.", "C / C++ · STM32 / GD32 · ESP-IDF · NRF52 · J-LINK"),
+        ("02", "Parametric CAD & 3D printing", "Code-first build123d enclosures with DFM gates, web", "3D surface-pin review, and Bambu LAN/WAN gateway.", "BUILD123D · THREE.JS · BAMBU LAB · AGENT TOOLS"),
+        ("03", "Self-hosted infra & homelab", "Proxmox VE, Home Assistant, KNX & BLE-MQTT gateway,", "OpenWrt / sing-box routing, and Magpie LLM gateway.", "PROXMOX · HOME ASSISTANT · DOCKER · SING-BOX"),
+        ("04", "Creator Studio & media", "Cross-platform 4K editing kit, Qwen3-ASR alignment,", "cinema review studio, Live Photos, and Immich sync.", "FFMPEG · MLX / CUDA · SWIFT · SONY · IMMICH"),
     ]
     for index, (number, title, line_one, line_two, tag) in enumerate(topics):
         x = 36 + (index % 2) * 474
@@ -131,12 +135,18 @@ def skills(theme):
             text(x + 18, y + 85, line_two, 14, "muted"),
             text(x + 18, y + 121, tag, 10, "accent", 500, "mono", 'letter-spacing="0.8"'),
         ])
+    stack = [
+        "C", "C++", "Python", "Shell", "Swift", "JavaScript",
+        "STM32/GD32", "ESP32/nRF52", "FreeRTOS", "CMake", "J-Link",
+        "build123d", "Three.js", "Proxmox VE", "Docker", "Home Assistant",
+        "OpenWrt", "sing-box", "FFmpeg", "MLX / CUDA",
+    ]
     parts.extend([
         text(36, 460, "TECH STACK", 12, "muted", 500, "mono", 'letter-spacing="2"'),
-        chips(["C", "C++", "Python", "Shell", "Swift", "STM32", "GD32", "FreeRTOS", "CMake", "J-Link"], 36, 479),
+        chips(stack, 36, 479),
     ])
-    return shell(theme, 534, "What I'm working on + Tech Stack",
-                 "Embedded tooling, AI agent reliability, self-hosted infrastructure and camera workflows. C, C++, Python, Shell, Swift, STM32, GD32, FreeRTOS, CMake and J-Link.", "".join(parts))
+    return shell(theme, 572, "What I'm working on + Tech Stack",
+                 "Firmware and DIY hardware, parametric CAD and 3D printing, self-hosted Proxmox homelab, and Creator Studio media workflows.", "".join(parts))
 
 
 def language_shares(sizes):
